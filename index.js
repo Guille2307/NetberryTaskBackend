@@ -5,7 +5,13 @@ const { corsOptions } = require("./cors/corsOption");
 const { dbConnection } = require("./DB/config");
 
 const app = express();
+
+// Apply CORS globally
 app.use(cors(corsOptions));
+
+// Handle preflight requests
+app.options("*", cors(corsOptions));
+
 app.use(express.json());
 
 dbConnection();
